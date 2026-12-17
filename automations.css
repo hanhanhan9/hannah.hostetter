@@ -417,3 +417,25 @@
     .automation-page :is(a.impact-tile, button.puff, .process-steps details.puff) { transition: none; }
   }
 }
+
+
+/* Expanded blobs reserve room for the text rather than clipping it at a lobe. */
+@supports (clip-path: polygon(0 0, 100% 0, 100% 100%)) {
+  .automation-page .process-steps details[open] {
+    padding-bottom: 2.2rem;
+    min-height: 235px;
+  }
+  .automation-page .process-steps details[open] summary {
+    padding: 1.6rem 1.5rem .7rem;
+  }
+  .automation-page .process-steps details[open] p {
+    margin: 0 1.65rem;
+    padding: 0;
+    text-align: center;
+  }
+  @media (max-width: 680px) {
+    .automation-page .process-steps details[open] { min-height: 0; padding-bottom: 1.85rem; }
+    .automation-page .process-steps details[open] summary { padding: 1.25rem 1.7rem .5rem; }
+    .automation-page .process-steps details[open] p { margin: 0 1.7rem; }
+  }
+}
