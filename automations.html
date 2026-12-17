@@ -6,6 +6,7 @@
   <title>Automations &amp; Success Stories - Hannah Hostetter</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8D%93</text></svg>">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="automations.css">
 </head>
 <body>
   <header>
@@ -21,84 +22,162 @@
     </nav>
   </header>
 
-  <main>
+  <main class="automation-page">
     <p class="eyebrow">Case studies</p>
     <h1>Automations &amp; success stories</h1>
-    <p class="tagline">Building GenAI tools and automation workflows that people actually use - and teaching others to do the same.</p>
+    <p class="tagline">Building GenAI tools and automation workflows that people actually use — and teaching others to do the same.</p>
 
-    <div class="card-stack">
-      <div class="card">
-        <h3>GenAI Performance Agent Suite</h3>
-        <p>
-          Designed and built a shared integration layer connecting Glean to
-          Slack, Jira, ServiceNow, and other internal systems, then built
-          three purpose-built agents on top of it - each drafting a
-          different type of performance content by pulling real context
-          from an employee's actual work, not just what a manager remembers
-          to write down.
-        </p>
-        <ul>
-          <li><strong>Review Writing Agent</strong> - drafts performance reviews for managers</li>
-          <li><strong>Promotion Case Agent</strong> - drafts promotion cases for candidate managers</li>
-          <li><strong>New Hire Review Agent</strong> - drafts early-tenure reviews for new employees</li>
-        </ul>
-        <p>Wrote the custom prompts and integration logic for all three, and led adoption across the org.</p>
-        <p class="card-tag">Impact</p>
-        <ul>
-          <li>Review Writing Agent - 29% adoption · ~6,000 runs · ~2,300 hours saved</li>
-          <li>Promotion Case Agent - 39% adoption · ~300 hours saved</li>
-          <li>New Hire Review Agent - recently launched, adoption tracking in progress</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Performance Review Analysis at Scale</h3>
-        <p>
-          Built a coded analysis pipeline - Python in Google Colab,
-          combining NLP techniques with keyword search - to process
-          performance review content at scale for the first time in
-          company history. Surfaced patterns and themes that had previously
-          been invisible in individual reviews, and fed those insights
-          directly into orientation curriculum and employee development
-          offerings.
-        </p>
-        <p class="card-tag">Impact</p>
-        <ul>
-          <li>First-of-its-kind analysis at this scale for the company</li>
-          <li>Insights directly shaped org-wide L&amp;D programming</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Automation Training &amp; Enablement Program</h3>
-        <p>
-          Designed and ran a training program to get my team building
-          working automation workflows from scratch. Within a month of the
-          training, every team member had a working workflow in production.
-          The program's effectiveness got it pulled into other team
-          trainings, and it was eventually adapted into a company-wide
-          eLearning course.
-        </p>
-        <p>
-          Since then, I've presented the material at multiple scales -
-          including sessions for the entire Legal org and an org-wide
-          session - and now serve as an informal advisor to teams across
-          the company as they adopt automation and AI tooling.
-        </p>
-        <p class="card-tag">Impact</p>
-        <ul>
-          <li>100% of trained team members had a working automation workflow within one month</li>
-          <li>Adapted into a company-wide eLearning course</li>
-          <li>Delivered at Legal org-wide and company-wide scale, plus multiple team-level sessions</li>
-          <li>Ongoing informal advisor to enterprise teams adopting automation/AI tools</li>
-        </ul>
-      </div>
+    <div class="impact-overview" aria-label="Impact at a glance">
+      <a class="impact-tile puff pink-puff" href="#agent-impact">
+        <span class="impact-number">~2,600</span>
+        <span class="impact-unit">hours saved</span>
+        <span class="impact-context">Review + promotion agents</span>
+      </a>
+      <a class="impact-tile puff blush-puff" href="#agent-explorer">
+        <span class="impact-number">~6,000</span>
+        <span class="impact-unit">agent runs</span>
+        <span class="impact-context">Review Writing Agent</span>
+      </a>
+      <a class="impact-tile puff matcha-puff" href="#training-impact">
+        <span class="impact-number">100%</span>
+        <span class="impact-unit">team enablement</span>
+        <span class="impact-context">Working workflows within a month</span>
+      </a>
     </div>
+
+    <section class="case-study" aria-labelledby="suite-title">
+      <h2 id="suite-title">GenAI Performance Agent Suite</h2>
+      <p>Designed and built a shared integration layer connecting Glean to Slack, Jira, ServiceNow, and other internal systems, then built three purpose-built agents on top of it — each drafting a different type of performance content by pulling real context from an employee's actual work, not just what a manager remembers to write down.</p>
+      <p>Wrote the custom prompts and integration logic for all three, and led adoption across the org.</p>
+
+      <section class="visual-board" id="agent-impact" aria-labelledby="impact-title">
+        <div class="board-heading">
+          <h3 id="impact-title">Agent impact</h3>
+          <div class="metric-switch" role="group" aria-label="Choose a chart metric" data-metric-controls hidden>
+            <button type="button" class="puff metric-button" data-metric="hours" aria-pressed="true" aria-controls="hours-chart">Hours saved</button>
+            <button type="button" class="puff metric-button" data-metric="adoption" aria-pressed="false" aria-controls="adoption-chart">Adoption</button>
+          </div>
+        </div>
+        <div class="chart-panel" id="hours-chart" data-chart-panel="hours">
+          <p class="chart-caption">Approximate hours saved by agent</p>
+          <div class="chart-row">
+            <div class="chart-label"><span>Review Writing Agent</span><strong>~2,300 hours</strong></div>
+            <div class="chart-track" aria-hidden="true"><div class="chart-bar pink-puff" style="--bar-value:92%"></div></div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-label"><span>Promotion Case Agent</span><strong>~300 hours</strong></div>
+            <div class="chart-track" aria-hidden="true"><div class="chart-bar matcha-puff" style="--bar-value:12%"></div></div>
+          </div>
+          <div class="chart-axis" aria-hidden="true"><span>0</span><span>500</span><span>1,000</span><span>1,500</span><span>2,000</span><span>2,500</span></div>
+        </div>
+        <div class="chart-panel" id="adoption-chart" data-chart-panel="adoption">
+          <p class="chart-caption">Reported adoption rates by agent</p>
+          <div class="chart-row">
+            <div class="chart-label"><span>Review Writing Agent</span><strong>29%</strong></div>
+            <div class="chart-track" aria-hidden="true"><div class="chart-bar pink-puff" style="--bar-value:29%"></div></div>
+          </div>
+          <div class="chart-row">
+            <div class="chart-label"><span>Promotion Case Agent</span><strong>39%</strong></div>
+            <div class="chart-track" aria-hidden="true"><div class="chart-bar matcha-puff" style="--bar-value:39%"></div></div>
+          </div>
+          <div class="chart-axis" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
+        </div>
+        <p class="chart-note">New Hire Review Agent recently launched; adoption tracking is in progress.</p>
+      </section>
+
+      <section class="visual-board" id="agent-explorer" aria-labelledby="explorer-title">
+        <h3 id="explorer-title">Explore the agent workflow</h3>
+        <div class="integration-flow" aria-label="Internal work context feeds the shared integration layer">
+          <div class="flow-node puff blush-puff">
+            <strong>Work context</strong>
+            <span>Slack · Jira · ServiceNow · other systems</span>
+          </div>
+          <span class="flow-connector" aria-hidden="true">→</span>
+          <div class="flow-node puff pink-puff">
+            <strong>Shared integration layer</strong>
+            <span>Glean + custom prompts and logic</span>
+          </div>
+        </div>
+        <div class="agent-branch" aria-hidden="true"><span></span></div>
+        <div class="agent-selector" role="group" aria-label="Choose an agent to explore" data-agent-controls hidden>
+          <button type="button" class="puff agent-button" data-agent="review" aria-pressed="true" aria-controls="review-detail">Review writing</button>
+          <button type="button" class="puff agent-button" data-agent="promotion" aria-pressed="false" aria-controls="promotion-detail">Promotion cases</button>
+          <button type="button" class="puff agent-button" data-agent="new-hire" aria-pressed="false" aria-controls="new-hire-detail">New-hire reviews</button>
+        </div>
+        <div class="agent-details">
+          <article class="agent-detail" id="review-detail" data-agent-panel="review">
+            <h4>Review Writing Agent</h4>
+            <p>Drafts performance reviews for managers, using real context from the employee's work.</p>
+            <dl class="agent-stats"><div><dt>Adoption</dt><dd>29%</dd></div><div><dt>Runs</dt><dd>~6,000</dd></div><div><dt>Hours saved</dt><dd>~2,300</dd></div></dl>
+          </article>
+          <article class="agent-detail" id="promotion-detail" data-agent-panel="promotion">
+            <h4>Promotion Case Agent</h4>
+            <p>Drafts promotion cases for candidate managers, grounding the draft in actual work context.</p>
+            <dl class="agent-stats"><div><dt>Adoption</dt><dd>39%</dd></div><div><dt>Hours saved</dt><dd>~300</dd></div></dl>
+          </article>
+          <article class="agent-detail" id="new-hire-detail" data-agent-panel="new-hire">
+            <h4>New Hire Review Agent</h4>
+            <p>Drafts early-tenure reviews for new employees, giving managers a starting point based on real work context.</p>
+            <p class="tracking-note">Recently launched · adoption tracking in progress</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="case-study" aria-labelledby="analysis-title">
+      <h2 id="analysis-title">Performance Review Analysis at Scale</h2>
+      <p>Built a coded analysis pipeline — Python in Google Colab, combining NLP techniques with keyword search — to process performance review content at scale for the first time in company history.</p>
+      <div class="visual-board analysis-board">
+        <h3>From review content to insights</h3>
+        <ol class="process-steps">
+          <li>
+            <details class="puff blush-puff">
+              <summary><span class="step-number">1</span><span>Process review content</span></summary>
+              <p>Use a coded Python pipeline in Google Colab to analyze performance review content at scale.</p>
+            </details>
+          </li>
+          <li>
+            <details class="puff pink-puff">
+              <summary><span class="step-number">2</span><span>Surface themes</span></summary>
+              <p>Combine NLP techniques and keyword search to uncover patterns that were invisible in individual reviews.</p>
+            </details>
+          </li>
+          <li>
+            <details class="puff matcha-puff">
+              <summary><span class="step-number">3</span><span>Shape learning programs</span></summary>
+              <p>Use the insights to inform orientation curriculum and employee development offerings across the organization.</p>
+            </details>
+          </li>
+        </ol>
+        <p class="impact-statement">First-of-its-kind analysis at this scale for the company; the findings directly shaped org-wide L&amp;D programming.</p>
+      </div>
+    </section>
+
+    <section class="case-study" id="training-impact" aria-labelledby="training-title">
+      <h2 id="training-title">Automation Training &amp; Enablement Program</h2>
+      <p>Designed and ran a training program to get my team building working automation workflows from scratch. Within a month, every team member had a working workflow in production.</p>
+      <div class="visual-board training-board">
+        <div class="training-result">
+          <div class="completion-ring" aria-hidden="true"><div class="ring-center"><strong>100%</strong></div></div>
+          <div class="training-result-copy"><strong>100% of trained team members</strong><p>had a working automation workflow in production within one month.</p></div>
+        </div>
+        <div class="training-path">
+          <h3>How the program scaled</h3>
+          <ol class="milestones">
+            <li><strong>Team training</strong><span>Built workflows from scratch and put them into production.</span></li>
+            <li><strong>Broader enablement</strong><span>Delivered across multiple teams, the entire Legal org, and org-wide sessions.</span></li>
+            <li><strong>Company-wide eLearning</strong><span>Adapted into a course for employees across the company.</span></li>
+          </ol>
+        </div>
+      </div>
+      <p>I now serve as an informal advisor to teams across the company as they adopt automation and AI tooling.</p>
+    </section>
   </main>
 
   <footer>
     <p>&copy; 2026 Hannah Hostetter · <a href="contact.html">Get in touch</a></p>
   </footer>
   <script src="script.js" defer></script>
+  <script src="automations.js" defer></script>
 </body>
 </html>
